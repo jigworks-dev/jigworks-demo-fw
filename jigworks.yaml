@@ -1,0 +1,35 @@
+schema_version: "1"
+name: blinky
+
+defaults:
+  toolchain: "zephyr-sdk@0.17.2"
+  timeout: 10m
+
+builds:
+  - id: app
+    source: .
+    targets: [nrf52840dk/nrf52840]
+
+tests:
+  - id: blink
+    build: app
+    runner: jigworks
+    entry: tests/hil/blink.py:test
+    variants:
+      hw:
+        provider: lab
+        requires: { board: nrf52840dk }
+
+gates:
+  - id: blink-passes
+    tests: [blink]
+    rule: passed
+  - id: rom-growth
+    measurement: build.rom_bytes
+    baseline: main
+    rule: "delta_pct <= 1.0"
+
+events:
+  push:
+    branches: ["*"]
+  manual: {}
