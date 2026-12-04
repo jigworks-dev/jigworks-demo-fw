@@ -32,4 +32,6 @@ gates:
 events:
   push:
     branches: ["*"]
+  pr:
+    branches: [main]   # PRs into main; fork PRs wait for approval before touching the boards
   manual: {}
