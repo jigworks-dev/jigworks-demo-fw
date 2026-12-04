@@ -27,7 +27,7 @@ int main(void)
 	int ret;
 	bool led_state = true;
 
-	printf("blinky %s: toggling %s every %d ms\n", APP_VERSION_STRING, led.port->name, SLEEP_TIME_MS);
+	printf("blinky %s on %s: toggling %s every %d ms\n", APP_VERSION_STRING, CONFIG_BOARD, led.port->name, SLEEP_TIME_MS);
 
 	if (!gpio_is_ready_dt(&led)) {
 		return 0;
