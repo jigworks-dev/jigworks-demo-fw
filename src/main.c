@@ -8,6 +8,8 @@
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/gpio.h>
 
+#define APP_VERSION_STRING "1.1.0"
+
 /* 1000 msec = 1 sec */
 #define SLEEP_TIME_MS   1000
 
@@ -24,6 +26,8 @@ int main(void)
 {
 	int ret;
 	bool led_state = true;
+
+	printf("blinky %s on %s: toggling %s every %d ms\n", APP_VERSION_STRING, CONFIG_BOARD, led.port->name, SLEEP_TIME_MS);
 
 	if (!gpio_is_ready_dt(&led)) {
 		return 0;
