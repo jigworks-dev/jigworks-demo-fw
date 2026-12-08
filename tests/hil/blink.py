@@ -1,4 +1,9 @@
-"""The LED toggles once a second: flash, boot, then time two toggles on the console."""
+"""The LED toggles once a second: flash, boot, then time toggles on the console.
+
+Timed by when each line reached the bench host (``console.matched_at``), not when ``expect()``
+returned on the coordinator, so network delay between them doesn't count. The first toggle
+after boot is skipped: right after a flash the probe's serial port may deliver the boot banner
+and the first lines late, in one batch."""
 
 from jigworks import Measurement, measures, phase, test, units
 
@@ -17,10 +22,13 @@ def flash_and_boot(t):
     .in_range(minimum="0.9s", maximum="1.1s")
 )
 def blinks(t):
-    t.dut.console.expect(r"LED state: (ON|OFF)", timeout="5s")
-    t0 = t.clock()
-    t.dut.console.expect(r"LED state: (ON|OFF)", timeout="5s")
-    t.measure("toggle_period", t.clock() - t0)
+    con = t.dut.console
+    con.expect(r"LED state: (ON|OFF)", timeout="5s")  # the first toggle after boot
+    con.expect(r"LED state: (ON|OFF)", timeout="5s")
+    t0 = con.matched_at
+    for _ in range(3):
+        con.expect(r"LED state: (ON|OFF)", timeout="5s")
+    t.measure("toggle_period", (con.matched_at - t0) / 3)
 
 
 @phase(kind="teardown")
