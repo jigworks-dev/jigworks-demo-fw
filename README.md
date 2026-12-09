@@ -7,4 +7,4 @@ on a bench board, check the LED toggles once a second, and keep ROM growth under
 A test repository for Jigworks' forge integration (commit statuses, PR comments).
 
 Pull requests from forks build right away; they run on the bench once a maintainer comments
-`/jigworks approve <sha>` on the PR.
+`/jigworks approve <sha>` on the PR; each new commit needs a new approval.
