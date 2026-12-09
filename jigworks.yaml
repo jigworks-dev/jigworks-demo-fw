@@ -35,3 +35,5 @@ events:
   pr:
     branches: [main]   # PRs into main; fork PRs wait for approval before touching the boards
   manual: {}
+  nightly:
+    cron: "0 2 * * *"   # every test, 2:00 in the coordinator's time zone
